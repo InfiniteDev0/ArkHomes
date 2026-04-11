@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Downloadable font descriptor for Red Hat Display (Google Fonts).
+    Referenced by preloaded_fonts.xml so the font is fetched before the app
+    renders its first frame, eliminating the flash-of-unstyled-text.
+-->
+<font-family xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:fontProviderAuthority="com.google.android.gms.fonts"
+    app:fontProviderPackage="com.google.android.gms"
+    app:fontProviderQuery="Red Hat Display"
+    app:fontProviderCerts="@array/com_google_android_gms_fonts_certs" />

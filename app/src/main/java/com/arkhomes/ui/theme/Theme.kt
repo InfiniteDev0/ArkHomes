@@ -1,58 +1,56 @@
 package com.arkhomes.ui.theme
 
-import android.app.Activity
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
-)
+private val ArkLightColorScheme =
+        lightColorScheme(
+                primary = ArkSlate900,
+                onPrimary = White,
+                primaryContainer = ArkSlate800,
+                onPrimaryContainer = White,
+                secondary = ArkGold500,
+                onSecondary = ArkSlate900,
+                secondaryContainer = ArkGold100,
+                onSecondaryContainer = ArkSlate900,
+                background = White,
+                onBackground = ArkSlate900,
+                surface = ArkSlate50,
+                onSurface = ArkSlate900,
+                surfaceVariant = ArkSlate100,
+                onSurfaceVariant = ArkSlate700,
+                outline = ArkSlate400,
+                error = ArkError,
+                onError = White,
+        )
 
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
-)
+private val ArkDarkColorScheme =
+        darkColorScheme(
+                primary = ArkSlate100,
+                onPrimary = ArkSlate900,
+                primaryContainer = ArkSlate800,
+                onPrimaryContainer = ArkSlate100,
+                secondary = ArkGold400,
+                onSecondary = ArkSlate900,
+                secondaryContainer = ArkSlate700,
+                onSecondaryContainer = ArkGold300,
+                background = ArkSlate900,
+                onBackground = ArkSlate50,
+                surface = ArkSlate800,
+                onSurface = ArkSlate50,
+                surfaceVariant = ArkSlate700,
+                onSurfaceVariant = ArkSlate400,
+                outline = ArkSlate600,
+                error = ArkError,
+                onError = White,
+        )
 
 @Composable
-fun ArkHomesTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
-    content: @Composable () -> Unit
-) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
+fun ArkHomesTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
+    val colorScheme = if (darkTheme) ArkDarkColorScheme else ArkLightColorScheme
 
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
-    }
-
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
-        content = content
-    )
+    MaterialTheme(colorScheme = colorScheme, typography = Typography, content = content)
 }
